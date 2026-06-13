@@ -1,0 +1,235 @@
+{
+  "info": {
+    "_postman_id": "b8f1f2b0-6b7a-4f0e-9a3c-3a1f2c7e9d10",
+    "name": "Hearthstone Cards API",
+    "description": "Collection de testes da API REST de cartas do Hearthstone (path /carta). Cadastro, consulta com filtros (nome, id, classe, tipo) e exclusao de cartas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "cartaId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Cadastrar Carta",
+      "item": [
+        {
+          "name": "Cadastrar Carta - Criatura (Mago)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Mago de Fogo\",\n  \"descricao\": \"Causa 3 de dano a uma criatura inimiga ao entrar em campo\",\n  \"ataque\": 4,\n  \"defesa\": 3,\n  \"tipo\": \"CRIATURA\",\n  \"classe\": \"MAGO\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carta",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar Carta - Magia (Qualquer Classe)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Bola de Fogo\",\n  \"descricao\": \"Causa 6 de dano ao heroi ou criatura inimiga\",\n  \"ataque\": 0,\n  \"defesa\": 0,\n  \"tipo\": \"MAGIA\",\n  \"classe\": \"QUALQUER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carta",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Cadastrar Carta - Erro de Validacao (Ataque/Defesa fora do limite)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Carta Invalida\",\n  \"descricao\": \"Carta usada para testar as validacoes da API\",\n  \"ataque\": 15,\n  \"defesa\": -1,\n  \"tipo\": \"CRIATURA\",\n  \"classe\": \"DRUIDA\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/carta",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta"]
+            },
+            "description": "Espera-se uma resposta HTTP 400 com os detalhes dos campos invalidos (ataque deve ser <= 10 e defesa deve ser >= 0)."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Consultar Cartas",
+      "item": [
+        {
+          "name": "Listar todas as cartas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar carta por ID (path variable)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "ID da carta que deseja buscar"
+                }
+              ]
+            },
+            "description": "Retorna HTTP 404 caso o id informado nao exista."
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar cartas por nome",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta/filtrar?nome=Fogo",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta", "filtrar"],
+              "query": [
+                {
+                  "key": "nome",
+                  "value": "Fogo"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar cartas por classe",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta/filtrar?classe=MAGO",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta", "filtrar"],
+              "query": [
+                {
+                  "key": "classe",
+                  "value": "MAGO"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar cartas por tipo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta/filtrar?tipo=MAGIA",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta", "filtrar"],
+              "query": [
+                {
+                  "key": "tipo",
+                  "value": "MAGIA"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filtrar cartas por id (query param)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta/filtrar",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta", "filtrar"],
+              "query": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Excluir Carta",
+      "item": [
+        {
+          "name": "Excluir carta por ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/carta/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["carta", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1",
+                  "description": "ID da carta que deseja excluir"
+                }
+              ]
+            },
+            "description": "Retorna HTTP 204 em caso de sucesso ou HTTP 404 caso o id nao exista."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

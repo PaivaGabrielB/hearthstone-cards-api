@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: hearthstone-cards-api
+
+  # Configuração do Banco H2 em Memória
+  datasource:
+    url: jdbc:h2:mem:hearthstone_db;DB_CLOSE_DELAY=-1;NON_KEYWORDS=KEY
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  # Ativa o Console do H2 no navegador (http://localhost:8080/h2-console)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+
+  # Configurações do Hibernate adaptadas para H2
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
